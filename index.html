@@ -50,18 +50,63 @@
             </div>
           </div>
 
+          <div class="cover-field">
+            <img
+              id="add-cover-preview"
+              class="cover-preview"
+              alt="Book cover preview"
+              width="52"
+              height="76"
+            >
+            <div class="cover-controls">
+              <label for="image-url-input">Cover image <span class="label-optional">(optional)</span></label>
+              <div class="cover-input-row">
+                <input
+                  type="url"
+                  id="image-url-input"
+                  name="imageUrl"
+                  placeholder="Paste image URL (https://...)"
+                  autocomplete="off"
+                >
+                <label class="btn btn-secondary btn-upload" for="image-file-input">Upload</label>
+                <input
+                  type="file"
+                  id="image-file-input"
+                  accept="image/*"
+                  class="sr-only"
+                >
+                <button
+                  type="button"
+                  id="add-clear-image"
+                  class="btn btn-secondary btn-upload"
+                  hidden
+                >Remove</button>
+              </div>
+              <p class="field-hint">Leave blank to auto-find a cover online (with a generated fallback).</p>
+            </div>
+          </div>
+
           <div class="form-footer">
-            <fieldset class="status-fieldset">
-              <legend class="sr-only">Reading status</legend>
-              <label class="status-option">
-                <input type="radio" name="status" value="unread" checked>
-                <span>Not read</span>
-              </label>
-              <label class="status-option">
-                <input type="radio" name="status" value="read">
-                <span>Read</span>
-              </label>
-            </fieldset>
+            <div class="form-options">
+              <fieldset class="status-fieldset">
+                <legend class="sr-only">Reading status</legend>
+                <label class="status-option">
+                  <input type="radio" name="status" value="unread" checked>
+                  <span>Not read</span>
+                </label>
+                <label class="status-option">
+                  <input type="radio" name="status" value="read">
+                  <span>Read</span>
+                </label>
+              </fieldset>
+
+              <div class="rating-picker-wrap">
+                <span class="rating-picker-label">Rating</span>
+                <div class="star-picker" id="add-star-picker" role="group" aria-label="Book rating from 1 to 5 stars"></div>
+                <span class="rating-readout" id="add-rating-readout">Unrated</span>
+                <button type="button" class="link-btn" id="add-clear-rating" hidden>Clear</button>
+              </div>
+            </div>
 
             <button type="submit" class="btn btn-primary">Add Book</button>
           </div>
@@ -125,6 +170,41 @@
           <label for="edit-author-input">Author</label>
           <input type="text" id="edit-author-input" maxlength="120" autocomplete="off" required>
         </div>
+
+        <div class="cover-field cover-field-compact">
+          <img
+            id="edit-cover-preview"
+            class="cover-preview"
+            alt="Book cover preview"
+            width="52"
+            height="76"
+          >
+          <div class="cover-controls">
+            <label for="edit-image-url-input">Cover image <span class="label-optional">(optional)</span></label>
+            <div class="cover-input-row">
+              <input
+                type="url"
+                id="edit-image-url-input"
+                placeholder="Paste image URL (https://...)"
+                autocomplete="off"
+              >
+              <label class="btn btn-secondary btn-upload" for="edit-image-file-input">Upload</label>
+              <input
+                type="file"
+                id="edit-image-file-input"
+                accept="image/*"
+                class="sr-only"
+              >
+              <button
+                type="button"
+                id="edit-clear-image"
+                class="btn btn-secondary btn-upload"
+                hidden
+              >Remove</button>
+            </div>
+          </div>
+        </div>
+
         <fieldset class="status-fieldset edit-status">
           <legend class="field-legend">Status</legend>
           <label class="status-option">
@@ -136,6 +216,16 @@
             <span>Read</span>
           </label>
         </fieldset>
+
+        <div class="field edit-rating-field">
+          <span class="field-legend">Rating</span>
+          <div class="rating-picker-wrap">
+            <div class="star-picker" id="edit-star-picker" role="group" aria-label="Edit rating from 1 to 5 stars"></div>
+            <span class="rating-readout" id="edit-rating-readout">Unrated</span>
+            <button type="button" class="link-btn" id="edit-clear-rating" hidden>Clear</button>
+          </div>
+        </div>
+
         <p class="form-error" id="edit-error" role="alert" hidden></p>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" data-close-modal="edit-modal">Cancel</button>
